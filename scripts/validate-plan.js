@@ -314,17 +314,22 @@ function planoDoCicloAtivo(cwd) {
 }
 
 function main(argv = process.argv.slice(2)) {
-  let alvo = argv[0];
-  if (argv.length === 0) {
+  const uso = 'Uso: node scripts/validate-plan.js [arquivo.md] [--json]';
+  const json = argv.includes('--json');
+  const caminhos = argv.filter((arg) => arg !== '--json');
+  if (argv.length - caminhos.length > 1 || caminhos.length > 1) {
+    console.error(uso);
+    return 2;
+  }
+
+  let alvo = caminhos[0];
+  if (caminhos.length === 0) {
     const ativo = planoDoCicloAtivo(process.cwd());
     if (ativo.erro) {
-      console.error(`Uso: node scripts/validate-plan.js [arquivo.md] (${ativo.erro})`);
+      console.error(`${uso} (${ativo.erro})`);
       return 2;
     }
     alvo = ativo.plano;
-  } else if (argv.length !== 1) {
-    console.error('Uso: node scripts/validate-plan.js [arquivo.md]');
-    return 2;
   }
 
   const planPath = path.resolve(alvo);
@@ -337,6 +342,15 @@ function main(argv = process.argv.slice(2)) {
   }
 
   const result = validatePlan(text);
+  if (json) {
+    console.log(JSON.stringify({
+      valid: result.valid,
+      errors: result.errors,
+      warnings: result.warnings,
+      waves: result.valid ? result.waves.map((wave) => wave.map((task) => task.id)) : [],
+    }, null, 2));
+    return result.valid ? 0 : 1;
+  }
   for (const warning of result.warnings) console.error(`Aviso: ${warning}`);
   if (!result.valid) {
     console.error(`Plano inválido: ${result.errors.length} erro(s).`);

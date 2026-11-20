@@ -20,6 +20,12 @@ Resources: nenhum | port:127.0.0.1:4173, db:teste, dir:out, profile:navegador
 Caminho incerto (curinga, pasta, "a definir") deixa a tarefa em série, dependente de todas
 as anteriores, porque não dá para provar que ela não colide com outra.
 
+Linhas depois de `Resources:` são permitidas, e o validador as ignora: não mudam a validade
+nem as ondas. É ali que o companion `enxame` põe `Nível:`, `Esforço:`, `Orçamento:`,
+`Risco:` e `Tempo:`. `Resources:` ocupa uma linha só, então um item de lista depois dela
+também é linha extra. Antes dela, entre `Files:` e `Depends-on:`, um item de lista é lido
+como entrada de `Files:` e, fora do formato do contrato, invalida o plano.
+
 ## Ondas
 
 Duas tarefas só dividem uma onda quando não há dependência direta nem transitiva entre elas

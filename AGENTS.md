@@ -160,6 +160,8 @@ pedir instalação.
 - `ponytail`: diff mínimo em `EXECUTE` e `FIX`; auditoria de simplificação no `DONE`.
 - `context7` (MCP): documentação atualizada de biblioteca em `SPEC` e `PLAN`.
 - `playwright` (MCP): verificação em navegador real em `EXECUTE` e `REVIEW`.
+- `enxame`: ondas paralelas, nível de modelo/esforço e orçamento por subagente em `EXECUTE`;
+  enriquece as tarefas do `plan.md` no `PLAN`.
 
 Só entra aqui o que funciona em Claude Code e em Codex, porque um companion de um host só
 quebra o pipeline na troca de agente.
