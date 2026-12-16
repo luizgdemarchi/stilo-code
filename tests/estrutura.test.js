@@ -22,7 +22,7 @@ const DISTRIBUIDOS = [
 // Orçamento em caracteres, sem espaços finais (tabela do plano). `secao` limita o
 // trecho que o subagente recebe.
 const ORCAMENTOS = {
-  'AGENTS.md': { max: 9000 },
+  'AGENTS.md': { max: 9200 },
   'modules/brainstorm.md': { max: 3500 },
   'modules/especificacao.md': { max: 2000 },
   'modules/plano.md': { max: 2500 },
@@ -223,4 +223,17 @@ test('C19: superpowers só nos avisos de terceiros, com as duas licenças', () =
 test('C22: package.json sem dependencies', () => {
   const pacote = JSON.parse(le('package.json'));
   assert.equal(Object.hasOwn(pacote, 'dependencies'), false);
+});
+
+// Ciclo 2026-11-20-projeto-novo-estrito: o pipeline só abre onde há projeto ou a pedido.
+test('núcleo recorta o pipeline e a §3 só cria projeto a pedido', () => {
+  const agents = le('AGENTS.md');
+  const abertura = agents.slice(0, agents.indexOf('## 1. Fases'));
+  assert.match(abertura, /`\.stilo\/state\.json`/);
+  assert.match(abertura, /começar um projeto/);
+  const inicio = agents.indexOf('- **Projeto novo:**');
+  assert.ok(inicio >= 0, 'item Projeto novo ausente');
+  const projetoNovo = agents.slice(inicio, agents.indexOf('\n\n', inicio));
+  assert.match(projetoNovo, /começar um projeto/);
+  assert.match(projetoNovo, /não cri[ae] `\.stilo\/`/);
 });

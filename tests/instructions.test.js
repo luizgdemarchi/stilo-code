@@ -132,11 +132,13 @@ test('bloco de estado traz o caminho absoluto e existente da pasta de módulos',
   assert.ok(fs.existsSync(path.join(dir, 'design.md')), dir);
 });
 
-test('buildStateLine sem estado manda começar em BRAINSTORM', () => {
+test('buildStateLine sem estado só abre o pipeline a pedido', () => {
   const linha = buildStateLine(null);
 
   assert.strictEqual(linha.includes('\n'), false);
-  assert.match(linha, /BRAINSTORM/);
+  assert.match(linha, /começar um projeto/);
+  assert.match(linha, /não cri[ae] `\.stilo\/`/);
+  assert.doesNotMatch(linha, /próxima: criar/);
 });
 
 test('instrução de projeto novo grava cycle e as duas rodadas em zero', () => {
@@ -149,6 +151,8 @@ test('instrução de projeto novo grava cycle e as duas rodadas em zero', () => 
   assert.match(bloco, /"cycle"/);
   assert.match(bloco, /"reviewRound": 0/);
   assert.match(bloco, /"editorialReviewRound": 0/);
+  assert.match(bloco, /começar um projeto/);
+  assert.match(bloco, /não cri[ae] `\.stilo\/`/);
 });
 
 test('instruções bloqueiam reinício quando o state é ilegível', () => {

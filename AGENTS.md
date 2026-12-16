@@ -4,6 +4,9 @@ Núcleo do Stilo Code para Claude Code e Codex: diz o quê e quando. O como de c
 no módulo da fase, que o hook injeta com o bloco de estado, para que cada sessão carregue só
 as regras que vai usar.
 
+Vale onde a procura da §3 acha `.stilo/state.json`, ou a pedido para começar um projeto.
+Fora disso, atenda o pedido sem pipeline, de qualquer tamanho.
+
 ## Regra 0 — uma pasta por projeto
 
 Todo projeto novo ganha sua subpasta no workspace, com seu `.stilo/state.json`. Nunca
@@ -83,12 +86,12 @@ a pedido, porque reler tudo a cada rodada custa mais do que encontra.
   o nível.
 - **Quem grava:** você, ao concluir cada fase, com `updated` em ISO 8601 UTC. Só você sabe
   que a fase acabou, e estado defasado faz a próxima sessão retomar no lugar errado.
-- **Procura:** suba a partir do diretório atual até achar `.stilo/state.json`, como o git
-  faz com `.git`; sem achar, varra um nível abaixo. Achou mais de um: liste e pergunte ao
-  usuário, nunca adivinhe.
-- **Projeto novo:** crie a subpasta e `<subpasta>/.stilo/state.json` com
-  `phase: "BRAINSTORM"`, `cycle`, `reviewRound: 0` e `editorialReviewRound: 0`, e comece
-  pelas perguntas.
+- **Procura:** suba a partir do diretório atual até achar `.stilo/state.json`; sem achar,
+  varra um nível abaixo. Achou mais de um: liste e pergunte ao usuário, nunca adivinhe.
+- **Projeto novo:** só quando o usuário pede para começar um projeto. Crie a subpasta e
+  `<subpasta>/.stilo/state.json` com `phase: "BRAINSTORM"`, `cycle`, `reviewRound: 0` e
+  `editorialReviewRound: 0`, e comece pelas perguntas. Executar, corrigir ou usar outra
+  skill não cria `.stilo/` nem abre o pipeline. Na dúvida, pergunte.
 
 ## 4. Retomada verificável
 

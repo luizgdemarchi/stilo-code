@@ -1,10 +1,10 @@
 {
   "version": 1,
   "project": "stilo-code",
-  "phase": "DONE",
+  "phase": "EXECUTE",
   "reviewRound": 26,
   "enxuto": "auto",
-  "updated": "2026-11-20T16:07:04Z",
+  "updated": "2026-11-21T00:22:29Z",
   "editorialReviewRound": 3,
-  "cycle": "2026-11-19-integracao-enxame"
+  "cycle": "2026-11-20-projeto-novo-estrito"
 }

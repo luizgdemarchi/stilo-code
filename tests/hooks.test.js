@@ -344,3 +344,24 @@ test('registro de sessão poda arquivos antigos e ignora o que não é dele', ()
     else process.env.CLAUDE_PLUGIN_DATA = anterior;
   }
 });
+
+// Ciclo 2026-11-20-projeto-novo-estrito: sem projeto, os dois hosts recebem a mesma regra.
+test('sem projeto, Claude Code e Codex recebem a mesma regra de projeto novo', () => {
+  const c = cenario(null);
+  const stdin = JSON.stringify({ prompt: 'use o enxame para executar este plano', cwd: c.projeto });
+  for (const [hook, args] of [['stilo-prompt.js', []], ['stilo-activate.js', ['fase']]]) {
+    const claude = rodaHook(hook, { cwd: c.projeto, home: c.home, stdin, args, env: { PLUGIN_DATA: '' } });
+    const codex = rodaHook(hook, {
+      cwd: c.projeto, home: c.home, stdin, args, env: { PLUGIN_DATA: path.join(c.home, 'plugin-data') },
+    });
+    assert.strictEqual(claude.status, 0, claude.stderr);
+    assert.strictEqual(codex.status, 0, codex.stderr);
+    const texto = claude.stdout.replace(/\n$/, '');
+    assert.strictEqual(JSON.parse(codex.stdout).hookSpecificOutput.additionalContext, texto, hook);
+    assert.match(texto, /começar um projeto/, hook);
+    assert.match(texto, /não cri[ae] `\.stilo\/`/, hook);
+    assert.doesNotMatch(texto, /próxima: criar/, hook);
+    if (hook === 'stilo-prompt.js') assert.strictEqual(texto.includes('\n'), false);
+  }
+  assert.strictEqual(fs.existsSync(path.join(c.projeto, '.stilo')), false);
+});

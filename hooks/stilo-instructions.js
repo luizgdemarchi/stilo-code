@@ -312,7 +312,7 @@ function buildStateLine(state, caminhos) {
     return `stilo: state.json inválido em ${sanitiza(diagnostico.statePath, 140)} · campos: ${sanitiza(diagnostico.errors.join('; '), 150)} · não avance nem aja até corrigir o arquivo`;
   }
   if (!state) {
-    return 'stilo: nenhum projeto ativo · próxima: criar a subpasta do projeto e começar em BRAINSTORM';
+    return 'stilo: nenhum projeto ativo · o pipeline só abre se o usuário pedir para começar um projeto; outro pedido não cria `.stilo/`';
   }
   const invalida = faseInvalida(state);
   if (invalida) {
@@ -375,9 +375,10 @@ function blocoEstado(state, caminhos) {
       '',
       'Nenhum `.stilo/state.json` encontrado a partir do diretório atual.',
       '',
-      'Se o usuário pedir um projeto novo: crie a subpasta dele e `<subpasta>/.stilo/state.json` com',
+      'Só se o usuário pedir para começar um projeto: crie a subpasta dele e `<subpasta>/.stilo/state.json` com',
       '`{ "version": 1, "project": "<nome>", "phase": "BRAINSTORM", "cycle": "AAAA-MM-DD-assunto", "reviewRound": 0, "editorialReviewRound": 0, "updated": "<ISO 8601 UTC>" }`',
       'e comece pelas perguntas. Não pule para a implementação.',
+      'Outro pedido (executar, corrigir, usar outra skill) não cria `.stilo/` nem abre o pipeline. Na dúvida, pergunte.',
       `Módulos sob demanda: ${modulosDir()}${path.sep}`,
     ].join('\n');
   }
