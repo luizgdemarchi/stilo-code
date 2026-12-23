@@ -1,10 +1,10 @@
 {
   "version": 1,
   "project": "stilo-code",
-  "phase": "BRAINSTORM",
+  "phase": "SPEC",
   "reviewRound": 24,
   "enxuto": "auto",
-  "updated": "2026-12-23T15:58:25Z",
+  "updated": "2026-12-23T16:01:52Z",
   "editorialReviewRound": 1,
   "cycle": "2026-12-23-simplificar-pipeline"
 }
