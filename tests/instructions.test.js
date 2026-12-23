@@ -109,6 +109,22 @@ test('com ciclo.md, linha e bloco mostram a trilha curta', () => {
   assert.ok(!bloco.includes(`docs/ciclos/${id}/plan.md`));
 });
 
+test('PLAN dispensa orquestração apenas quando a trilha curta está identificada', () => {
+  const state = estado({ cycle: '2026-12-23-guia' });
+  const { caminhos, raiz } = projeto(state, ['ciclo.md']);
+  const fase = buildInjectedContext(state, caminhos, 'fase');
+  assert.ok(!fase.includes(modulo('orquestracao.md')));
+  assert.ok(fase.includes(modulo('plano.md')));
+  assert.ok(fase.includes(modulo('enxuto.md')));
+  assert.deepStrictEqual(modulosDaFase(state, raiz), ['enxuto.md', 'plano.md']);
+
+  for (const outro of [state, estado()]) {
+    const completo = projeto(outro, ['spec.md', 'plan.md']);
+    const texto = buildInjectedContext(outro, completo.caminhos, 'fase');
+    assert.ok(texto.includes(modulo('orquestracao.md')));
+  }
+});
+
 test('sem ciclo, o bloco mostra spec.md e plan.md da raiz', () => {
   const state = estado({ phase: 'PLAN' });
   const { caminhos } = projeto(state);

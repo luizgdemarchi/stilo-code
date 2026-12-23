@@ -67,6 +67,7 @@ Especialista: pipeline
 Files:
 - Modify: docs/ciclos/2026-12-23-simplificar-pipeline/comparacao.md
 - Modify: tests/instructions.test.js
+- Modify: tests/estrutura.test.js
 - Modify: AGENTS.md
 - Modify: modules/brainstorm.md
 - Modify: modules/enxuto.md
@@ -110,3 +111,11 @@ Resources: nenhum
 T01 → T02 e T03 em diretórios distintos → T04 → T05. Conferir comparabilidade
 e isolamento em T01–T03, aprovações e compatibilidade em T04, integridade das
 provas e distinção entre teste local e execução em cliente em T05.
+
+## Ajuste de T04 durante a verificação
+
+A primeira execução de T05 revelou que C02 em tests/estrutura.test.js fixa
+literalmente a versão 0.2.0. Ao sincronizar os manifestos, atualizar também o título
+e o valor esperado para 0.3.0. Manter as três asserções. Verificar com
+`node --test tests/estrutura.test.js` e repetir T05. O escopo de produto e os
+critérios do avaliador de agentes permanecem iguais.

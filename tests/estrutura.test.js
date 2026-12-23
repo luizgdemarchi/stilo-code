@@ -87,9 +87,9 @@ function fasesCitadas(linha) {
   return FASES.filter((fase) => linha.includes(`\`${fase}\``));
 }
 
-test('C02: as três versões são 0.2.0', () => {
+test('C02: as três versões são 0.3.0', () => {
   for (const rel of ['package.json', '.claude-plugin/plugin.json', '.codex-plugin/plugin.json']) {
-    assert.equal(JSON.parse(le(rel)).version, '0.2.0', rel);
+    assert.equal(JSON.parse(le(rel)).version, '0.3.0', rel);
   }
 });
 

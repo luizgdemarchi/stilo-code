@@ -1,6 +1,6 @@
 {
   "name": "stilo-code",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Pipeline de projeto como máquina de estados persistida em disco, para Claude Code e Codex.",
   "license": "MIT",
   "private": false,

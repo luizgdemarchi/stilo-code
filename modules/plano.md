@@ -1,4 +1,4 @@
-Gatilho: fase `PLAN`, junto com `orquestracao.md`. Injetado pelo hook.
+Gatilho: fase `PLAN`. O hook injeta este módulo nas duas trilhas.
 
 # Plano
 

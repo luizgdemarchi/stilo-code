@@ -119,7 +119,7 @@ vale:
 | `melhoria-instrucoes.md` | `PLAN` ou `EXECUTE`, com falha recorrente observada nas instruções |
 | `depuracao.md` | `EXECUTE`, quando uma verificação falha |
 
-Tarefas, ondas e recursos exclusivos seguem `orquestracao.md`, injetado no `PLAN`.
+O `PLAN` injeta `orquestracao.md`, exceto na trilha curta.
 Avaliação usa cópia descartável e avaliador independente; sem falha observada, nenhuma
 instrução muda.
 

@@ -264,7 +264,11 @@ function modulosDaFase(state, projectRoot) {
   const f = fase(state);
   const modulos = [];
   if (resolveEnxuto(state) !== 'off') modulos.push('enxuto.md');
-  modulos.push(...MODULOS_POR_FASE[f]);
+  const planoCurto = f === 'PLAN' && projectRoot && documentosDoCiclo(projectRoot, state).trilha === 'curta';
+  for (const modulo of MODULOS_POR_FASE[f]) {
+    if (planoCurto && modulo === 'orquestracao.md') continue;
+    modulos.push(modulo);
+  }
   if ((f === 'EXECUTE' || f === 'REVIEW') && projectRoot && documentosDoCiclo(projectRoot, state).design) {
     modulos.push('frontend.md');
   }

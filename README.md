@@ -26,7 +26,9 @@ separados para as revisões técnica e editorial. Cada pedido é um ciclo, com s
 em `docs/ciclos/<ciclo>/`: `spec.md` e `plan.md`, mais `design.md` quando há interface no
 escopo. Uma mudança pequena (até 3 arquivos, sem dependência nova, sem tocar em segurança,
 dados persistidos ou contrato público) pode seguir a trilha curta, com um único `ciclo.md`
-aprovado uma vez; nenhuma fase é pulada. Ao retomar, o agente confere o estado e os arquivos
+aprovado uma vez. Todas as fases continuam. Ao identificar o `ciclo.md`, o hook de `PLAN`
+deixa de carregar as instruções de orquestração de tarefas.
+Ao retomar, o agente confere o estado e os arquivos
 do projeto antes de continuar. O contexto da conversa não é a única fonte de continuidade.
 
 ## Como funciona
