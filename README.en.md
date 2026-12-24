@@ -25,8 +25,8 @@ separate technical and editorial review counters. Each request is a cycle, with 
 documents in `docs/ciclos/<cycle>/`: `spec.md` and `plan.md`, plus `design.md` when a user
 interface is in scope. A small change (up to 3 files, no new dependency, nothing touching
 security, persisted data, or a public contract) can take the short track, with a single
-`ciclo.md` approved once. All phases still run. When the `PLAN` hook finds `ciclo.md`, it skips
-loading the task orchestration instructions. When work resumes, the agent checks the state
+`ciclo.md` approved once; no phase is skipped. When the `PLAN` hook finds `ciclo.md`, it does
+not load the task orchestration instructions. When work resumes, the agent checks the state
 and the project files before continuing. Conversation context is not the only source of
 continuity.
 

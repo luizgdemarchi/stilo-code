@@ -105,7 +105,8 @@ acrescentou só essa permissão. Há uma execução válida por caso e versão.
 
 ## Codex
 
-Não executado. As oito tentativas com o Codex CLI 0.179.0 foram interrompidas antes
-da resposta final. Duas gravaram o registro de fase do hook, o que mostra que ele
+Não executado. Nenhuma tentativa com o Codex CLI 0.179.0 chegou à resposta final.
+Duas gravaram o registro de fase do hook, o que mostra que ele
 iniciou e nada além disso. A conta em uso depois não tem sessão no Codex.
-O aceite de E01 a E04 no Codex continua pendente.
+O aceite de E01 a E04 no Codex continua pendente. Em 24/12/2026 o usuário decidiu
+encerrar o ciclo com essa pendência registrada.

@@ -34,3 +34,6 @@ E01 a E04 no Claude Code | Aprovados na versão final, sem regressão contra a b
 E01 a E04 no Codex | Não executados. Aceite pendente
 
 A evidência pendente do Codex impede avançar de `REVIEW` sem decisão do usuário.
+
+Decisão do usuário em 24/12/2026: encerrar o ciclo com o aceite do Codex pendente.
+O achado 1 segue aberto, listado para um ciclo próprio.

@@ -123,6 +123,8 @@ A correção de texto reduziu mais cinco unidades em PLAN. O resultado final
 é 4.123 contra 6.486, redução de 36,4% no bloco de fase da trilha curta.
 Somando o núcleo à fase, a abertura curta caiu de 15.219 para 12.832 unidades
 (15,7%). Essa soma exclui notas opcionais e o separador entre eventos.
+O ganho depende de a sessão estar em `PLAN`, o que não aconteceu em nenhum dos
+pedidos curtos completos da próxima seção.
 
 ## Trilha curta no Claude Code
 
