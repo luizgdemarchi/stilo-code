@@ -79,3 +79,10 @@ const a=h.buildInjectedContext(s,c,'fase')
 console.log(a.length,a.includes('## Contrato da tarefa'),a.includes('**Trilha:** curta'),a===h.buildFullContext(s,c,'fase'))
 EOF
 ```
+
+## Conferência no Claude Code
+
+`npm test` passou com 179 testes e zero falhas em 23/12/2026, na árvore com o conteúdo
+distribuído `082e15683a8c`. `npm run verificar-publicacao` e `git diff --check 8974ef1`
+terminaram com código 0. Os casos nativos estão em [avaliacao.md](avaliacao.md) e a
+medição da trilha curta no cliente, em [comparacao.md](comparacao.md).

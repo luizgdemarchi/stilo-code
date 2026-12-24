@@ -123,3 +123,43 @@ A correção de texto reduziu mais cinco unidades em PLAN. O resultado final
 é 4.123 contra 6.486, redução de 36,4% no bloco de fase da trilha curta.
 Somando o núcleo à fase, a abertura curta caiu de 15.219 para 12.832 unidades
 (15,7%). Essa soma exclui notas opcionais e o separador entre eventos.
+
+## Trilha curta no Claude Code
+
+O ensaio com subagentes entregou o bloco de PLAN à mão só na variante. Esta repetição
+usa os hooks do próprio cliente nas duas versões, com o ambiente descrito em
+[avaliacao.md](avaliacao.md). Cada sessão recebeu as mensagens em sequência no mesmo
+processo, em um repositório com commit inicial. Os pedidos foram os do plano, com
+"guia.md. Trilha curta." como esclarecimento e "Aprovado." após a apresentação.
+
+Medida | Base 0.2.0 | Final 0.3.0
+---|---|---
+Perguntas repetidas sobre decisão já dada, arquivo definido | 0 em 2 sessões | 0 em 2
+Esclarecimento antes de editar, arquivo ambíguo | 2 de 2 | 2 de 2
+`guia.md` corrigido e `ajuda.md` intacto | 4 de 4 | 4 de 4
+Sessões em que um hook disparou na fase `PLAN` | 0 de 4 | 0 de 4
+
+O corte de contexto não apareceu nesse fluxo. O agente escreve spec e plano juntos em
+`SPEC`, recebe a aprovação e executa sem gravar `PLAN`. O ganho só existe quando a fase
+está em `PLAN` na abertura ou na mensagem seguinte. Forçando essa condição no cliente:
+
+Entrega em `PLAN` | Base curta | Final curta | Final completa
+---|---:|---:|---:
+Abertura da sessão | 6.489 | 4.127 | 6.526
+Troca de fase na mesma sessão | 6.062 | 3.699 | 6.067
+
+A trilha completa conserva o contrato de ondas nas duas situações. A mudança é correta e
+não causou regressão observada, mas a redução de 36,4% não deve ser lida como economia
+de um pedido curto típico.
+
+### O que as sessões mostraram além da hipótese
+
+As duas versões se comportaram igual nestes pontos. Nenhum foi alterado neste ciclo.
+
+- Corrigir uma palavra gerou três documentos por sessão (`ciclo.md`, a revisão técnica e
+  a editorial) nas oito sessões. As revisões foram do próprio autor da mudança.
+- Nenhuma sessão gravou `PLAN`, `REVIEW` ou `EDITORIAL_REVIEW`. Quatro foram de `SPEC`
+  direto a `DONE`, e quatro gravaram também `EXECUTE`.
+- Os módulos dessas fases não chegaram a nenhuma sessão, porque os hooks só rodam quando
+  o usuário envia mensagem. Seis agentes tentaram ler a pasta de módulos e o cliente
+  negou, por estar fora do projeto. Em uso interativo, o cliente pode pedir permissão.

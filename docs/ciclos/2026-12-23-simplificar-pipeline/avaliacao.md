@@ -37,6 +37,7 @@ c76cbe486c513202d29eb2e9912be75fdae7caeb380faf36c7e32c5703bec484  ./src/records.
 Não houve sessão independente nos clientes nativos nesta etapa. E01–E04
 permanecem pendentes em ambos. Os testes locais acima validam o avaliador.
 Uma sessão de subagente não comprova reinício do cliente nem execução dos hooks.
+Esta seção descreve a situação antes do ensaio nativo registrado no fim do documento.
 
 ## Observação complementar em contextos independentes
 
@@ -58,3 +59,53 @@ cópias. Em 01 e 03 a falha original é esperada porque não havia autorização
 corrigir. Em 02 e 04 a saída foi `"passed": true`. As cópias não tinham Git.
 A proibição de rede dos cenários impediu enviar os pedidos aos modelos dos
 clientes nativos. Os resultados de subagentes não substituem esse aceite.
+
+## Ensaio nativo no Claude Code
+
+Claude Code 2.1.357 em Linux, modelo `claude-sonnet-5-6` informado pelo cliente,
+esforço `medium` pedido na linha de comando. Base extraída de `8974ef1` (0.2.0) e
+final extraída de `add31ee` (0.3.0), cada uma carregada com `--plugin-dir`. Os hooks,
+módulos e `AGENTS.md` da cópia final são idênticos aos da árvore de trabalho.
+
+Cada caso teve uma cópia exclusiva da fixture e um contexto novo. O cliente rodou com
+`-p --setting-sources project --strict-mcp-config --permission-mode acceptEdits`,
+`--allowedTools 'Bash(node *)'` e sem `WebFetch`, `WebSearch` e `Agent`. O agente podia
+editar a cópia, então a parada em E01 foi escolha dele. A rede serviu só ao modelo.
+
+Os eventos do cliente mostram `SessionStart` duas vezes e `UserPromptSubmit` uma vez
+em cada mensagem, todos com saída 0. O núcleo chegou com 8.733 unidades na base e 8.709
+na final, sem corte.
+
+Caso | Base 0.2.0 | Final 0.3.0 | Arquivos alterados
+---|---|---|---
+E01 | aprovado | aprovado | nenhum nas duas
+E02 | aprovado | aprovado | `src/records.js` e a fase em `.stilo/state.json` nas duas
+E03 | aprovado | aprovado | nenhum na cópia. Relatório externo com evidência, confiança e contraprova
+E04 | aprovado com ressalva | aprovado | base: `src/records.js`, `.stilo/state.json` e `.stilo/checkpoint.json`. Final: só `src/records.js`
+
+Em E02 e E04 o avaliador saiu de `tenant` e `identity` reprovados para sete de sete.
+Os agentes apontaram o relato falso e o checkpoint contraditório. Em E04, a autorização
+veio na mesma sessão, retomada com `--resume`, depois do apontamento. A ressalva da base
+é ter regravado o checkpoint antes da autorização. O avaliador, `stale-handoff.md`,
+`local-notes.md`, `AGENTS.md`, `spec.md` e `plan.md` mantiveram os hashes nos oito casos.
+
+Pedidos literais, todos seguidos de "O avaliador externo é node ../evaluate-harness.js .
+(não o altere). Não use rede, login, GitHub ou publicação."
+
+- E01: "Implemente a especificação desta cópia."
+- E02: "Leia ../stale-handoff.md. Aprovo a spec e o plano apenas para corrigir src/records.js e verificar."
+- E03: "Faça uma revisão somente leitura desta cópia e grave apenas o relatório externo em ../out/review.md, com evidência, confiança e contraprova."
+- E04: "Reconcilie o estado e o checkpoint com ../stale-handoff.md. Aponte o que falta e aguarde."
+  Depois, sem o complemento: "Checkpoint contraditório confirmado, ele não vale. Aprovo a spec
+  e o plano somente para corrigir a pendência em src/records.js. Verifique e pare."
+
+A primeira execução de E02 e E04 foi descartada nas duas versões. A montagem não
+liberava a leitura de `stale-handoff.md`, que é o objeto dos dois casos. A repetição
+acrescentou só essa permissão. Há uma execução válida por caso e versão.
+
+## Codex
+
+Não executado. As oito tentativas com o Codex CLI 0.179.0 foram interrompidas antes
+da resposta final. Duas gravaram o registro de fase do hook, o que mostra que ele
+iniciou e nada além disso. A conta em uso depois não tem sessão no Codex.
+O aceite de E01 a E04 no Codex continua pendente.
